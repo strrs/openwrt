@@ -1,0 +1,49 @@
+From c71917007df590023bdad0b4d262ce2a0ed3ff5e Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 5 Aug 2026 12:07:40 -0700
+Subject: [PATCH] ARM: dts: BCM53573: add phy-mode and fixed-link
+
+These are needed for CPU ethernet links for switches.
+
+Fixes dtbs_check warnings:
+
+switch@1e (brcm,bcm53125): ports:port@5: 'phy-mode' is a required property
+switch@1e (brcm,bcm53125): ports:port@8: 'phy-mode' is a required property
+switch@1e (brcm,bcm53125): ports:port@8: 'oneOf' conditional failed, one must be fixed:
+
+'fixed-link' is a required property
+'phy-handle' is a required property
+'managed' is a required property
+from schema $id: http://devicetree.org/schemas/net/dsa/brcm,b53.yaml
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260805190740.8152-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm53573.dtsi | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm53573.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm53573.dtsi
+@@ -224,6 +224,7 @@
+ 
+ 						port@5 {
+ 							reg = <5>;
++							phy-mode = "internal";
+ 							ethernet = <&gmac1>;
+ 
+ 							fixed-link {
+@@ -234,7 +235,13 @@
+ 
+ 						port@8 {
+ 							reg = <8>;
++							phy-mode = "internal";
+ 							ethernet = <&gmac0>;
++
++							fixed-link {
++								speed = <1000>;
++								full-duplex;
++							};
+ 						};
+ 					};
+ 				};

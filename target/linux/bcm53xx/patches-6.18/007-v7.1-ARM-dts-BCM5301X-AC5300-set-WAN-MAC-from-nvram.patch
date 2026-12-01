@@ -1,0 +1,27 @@
+From 2560335ae52952702a6fb32f0f10be63d9b6c774 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 25 Feb 2026 15:08:27 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: AC5300: set WAN MAC from nvram
+
+The WAN MAC is offset by 1. Set in dts to avoid having to handle this in
+userspace.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260225230827.21715-5-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts | 3 +++
+ 1 file changed, 3 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts
+@@ -127,6 +127,9 @@
+ 	ports {
+ 		port@0 {
+ 			label = "wan";
++
++			nvmem-cells = <&et1macaddr 1>;
++			nvmem-cell-names = "mac-address";
+ 		};
+ 
+ 		port@1 {

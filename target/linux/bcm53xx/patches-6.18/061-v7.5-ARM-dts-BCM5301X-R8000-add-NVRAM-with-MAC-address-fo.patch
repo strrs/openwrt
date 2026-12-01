@@ -1,0 +1,46 @@
+From d20d8dfb26a7f6a97129a15ba2cbabc0d3604066 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Sat, 25 Jul 2026 14:56:34 -0700
+Subject: [PATCH] ARM: dts: BCM5301X: R8000 add NVRAM with MAC address for WAN
+ port
+
+The R8000 stores the WAN MAC address at a fixed offset in NVRAM.
+Define the NVRAM region and attach nvmem-cells to the WAN port
+so the MAC is assigned automatically by the DSA framework.
+
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260725215634.9181-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
+@@ -36,6 +36,15 @@
+ 		      <0x88000000 0x08000000>;
+ 	};
+ 
++	nvram@1c080000 {
++		compatible = "brcm,nvram";
++		reg = <0x1c080000 0x180000>;
++
++		et2macaddr: et2macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -211,6 +220,9 @@
+ 
+ 		port@4 {
+ 			label = "wan";
++
++			nvmem-cells = <&et2macaddr 1>;
++			nvmem-cell-names = "mac-address";
+ 		};
+ 
+ 		port@5 {

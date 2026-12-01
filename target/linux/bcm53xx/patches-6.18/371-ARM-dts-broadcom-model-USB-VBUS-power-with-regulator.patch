@@ -161,16 +161,18 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &usb3_phy {
-@@ -93,5 +102,5 @@
+@@ -52,7 +61,7 @@
  };
  
  &usb3 {
 -	vcc-gpio = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
 +	vbus-supply = <&usb_power>;
  };
+ 
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
-@@ -38,6 +38,15 @@
+@@ -47,6 +47,15 @@
  			gpios = <&chipcommon 11 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -186,7 +188,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &usb3_phy {
-@@ -45,7 +54,7 @@
+@@ -54,7 +63,7 @@
  };
  
  &usb3 {
@@ -194,10 +196,10 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &srab {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
-@@ -81,10 +81,19 @@
+@@ -90,6 +90,15 @@
  			gpios = <&chipcommon 6 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -210,6 +212,10 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +		gpios = <&chipcommon 0 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +	};
+ };
+ 
+ &gmac2 {
+@@ -100,7 +109,7 @@
  };
  
  &usb3 {
@@ -220,7 +226,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  &spi_nor {
 --- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
-@@ -77,6 +77,15 @@
+@@ -86,6 +86,15 @@
  			gpios = <&chipcommon 6 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -236,7 +242,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &spi_nor {
-@@ -88,7 +97,7 @@
+@@ -97,7 +106,7 @@
  };
  
  &usb3 {
@@ -244,7 +250,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &srab {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
 @@ -104,10 +104,19 @@
@@ -267,7 +273,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &gmac0 {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
 @@ -89,6 +89,15 @@
@@ -285,14 +291,16 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	};
  };
  
- &srab {
-@@ -147,5 +156,5 @@
+ &spi_nor {
+@@ -109,7 +118,7 @@
  };
  
  &usb2 {
 -	vcc-gpio = <&chipcommon 9 GPIO_ACTIVE_HIGH>;
 +	vbus-supply = <&usb_power>;
  };
+ 
+ &srab {
 --- a/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac3200.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac3200.dts
 @@ -73,6 +73,15 @@
@@ -311,7 +319,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &gmac0 {
-@@ -142,7 +151,7 @@
+@@ -148,7 +157,7 @@
  };
  
  &usb2 {
@@ -387,7 +395,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
-@@ -91,14 +91,23 @@
+@@ -100,14 +100,23 @@
  			gpios = <&chipcommon 6 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -415,7 +423,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  &usb3_phy {
 --- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
-@@ -124,6 +124,15 @@
+@@ -133,6 +133,15 @@
  			gpios = <&chipcommon 19 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -431,7 +439,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &pcie_bridge0 {
-@@ -179,11 +188,11 @@
+@@ -187,11 +196,11 @@
  };
  
  &usb2 {
@@ -481,10 +489,10 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb3_power>;
  };
  
- &srab {
+ &spi_nor {
 --- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
 +++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dtsi
-@@ -94,6 +94,15 @@
+@@ -98,6 +98,15 @@
  			gpios = <&chipcommon 19 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -500,7 +508,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &nandcs {
-@@ -160,7 +169,7 @@
+@@ -167,7 +176,7 @@
  };
  
  &usb2 {
@@ -527,7 +535,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &gmac0 {
-@@ -148,7 +157,7 @@
+@@ -157,7 +166,7 @@
  };
  
  &usb2 {
@@ -558,11 +566,11 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &gmac0 {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
-@@ -116,6 +116,24 @@
- 		et0macaddr: et0macaddr {
+@@ -117,6 +117,24 @@
+ 			#nvmem-cell-cells = <1>;
  		};
  	};
 +
@@ -586,7 +594,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &gmac2 {
-@@ -157,11 +175,11 @@
+@@ -160,11 +178,11 @@
  };
  
  &usb2 {
@@ -659,7 +667,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &gmac0 {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
 @@ -59,10 +59,19 @@
@@ -682,7 +690,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &gmac0 {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
 @@ -99,10 +99,19 @@
@@ -705,7 +713,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	vbus-supply = <&usb_power>;
  };
  
- &gmac0 {
+ &gmac2 {
 --- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
 @@ -74,6 +74,15 @@
@@ -723,8 +731,8 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +	};
  };
  
- &gmac0 {
-@@ -98,7 +107,7 @@
+ &gmac2 {
+@@ -100,7 +109,7 @@
  };
  
  &usb3 {

@@ -1,6 +1,6 @@
 --- a/arch/arm/boot/dts/broadcom/bcm958625-meraki-alamo.dtsi
 +++ b/arch/arm/boot/dts/broadcom/bcm958625-meraki-alamo.dtsi
-@@ -254,11 +254,17 @@
+@@ -274,11 +274,17 @@
  		port@0 {
  			label = "wan1";
  			reg = <0>;

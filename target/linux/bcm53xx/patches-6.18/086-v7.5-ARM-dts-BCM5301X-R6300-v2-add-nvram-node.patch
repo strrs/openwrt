@@ -1,0 +1,46 @@
+From 1ae0c962d16d78b91d0ef16c89579b8298195b2e Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:49 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: R6300 v2: add nvram node
+
+Add it and assign its et0macaddr cell to gmac2, so the MAC address
+doesn't have to be set from userspace.
+
+The nvram partition follows the 512 KiB boot partition and is 1.5 MiB,
+as on the R6250.
+
+gmac2 connects to switch port 8, the switch's IMP port, which the next
+patch makes the only CPU port.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
+@@ -25,6 +25,15 @@
+ 		      <0x88000000 0x08000000>;
+ 	};
+ 
++	nvram@1c080000 {
++		compatible = "brcm,nvram";
++		reg = <0x1c080000 0x180000>;
++
++		et0macaddr: et0macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -90,3 +99,8 @@
+ &usb3 {
+ 	vcc-gpio = <&chipcommon 0 GPIO_ACTIVE_HIGH>;
+ };
++
++&gmac2 {
++	nvmem-cells = <&et0macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};

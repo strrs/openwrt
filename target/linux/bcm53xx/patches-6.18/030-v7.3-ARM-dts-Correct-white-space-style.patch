@@ -1,0 +1,29 @@
+From e2b3acf8c227beda488f00d06f1266f83b9b5c08 Mon Sep 17 00:00:00 2001
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Date: Sat, 1 Aug 2026 23:02:11 +0200
+Subject: [PATCH] ARM: dts: Correct white-space style
+
+Correct a few white-space issues, like missing space before bracket '{'
+character or spurious space, which will be flagged by dt-check-style
+("redundant-whitespace" warning).  No functional changes.
+
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Michal Simek <michal.simek@amd.com> # Zynq
+Link: https://patch.msgid.link/20260801210210.383417-3-krzysztof.kozlowski@oss.qualcomm.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+[only the Broadcom file of this commit is backported]
+---
+ arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
+@@ -141,7 +141,7 @@
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 
+-			switch@0  {
++			switch@0 {
+ 				compatible = "brcm,bcm53125";
+ 				#address-cells = <1>;
+ 				#size-cells = <0>;

@@ -1,0 +1,62 @@
+From 81c34030324ea048c7579f5b83bffacd880f5694 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:56 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: WZR-1750DHP: specify switch
+
+Add labels to clarify which port is what.
+
+Use port 5 (gmac0) as the CPU port. No MAC address is described for the
+board, so gmac2 would get the SPROM fallback et2macaddr, which these
+boards do not set, while gmac0 gets et0macaddr.
+
+The port mapping is taken from OpenWrt.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../broadcom/bcm4708-buffalo-wzr-1750dhp.dts  | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
+@@ -149,3 +149,41 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&srab {
++	status = "okay";
++
++	ports {
++		port@0 {
++			label = "lan1";
++		};
++
++		port@1 {
++			label = "lan2";
++		};
++
++		port@2 {
++			label = "lan3";
++		};
++
++		port@3 {
++			label = "lan4";
++		};
++
++		port@4 {
++			label = "wan";
++		};
++
++		port@5 {
++			label = "cpu";
++		};
++
++		port@7 {
++			status = "disabled";
++		};
++
++		port@8 {
++			status = "disabled";
++		};
++	};
++};

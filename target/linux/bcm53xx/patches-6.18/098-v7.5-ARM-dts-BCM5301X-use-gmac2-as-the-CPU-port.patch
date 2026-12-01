@@ -1,0 +1,523 @@
+From d3d8e8af979959eb353b8dece5f578adbcee2f7b Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:26:01 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: use gmac2 as the CPU port
+
+Port 8 is the switch's IMP port and connects to gmac2, which is present
+on all Northstar SoCs. Several boards with a single CPU port use port 5
+(gmac0) or port 7 (gmac1) instead. Switch them to port 8 and assign the
+nvram MAC address to gmac2:
+
+- AC87U: the MAC address is assigned to gmac0, but port 5 is disabled
+  and port 7 (gmac1) is the CPU port, so the interface that carries the
+  traffic never gets it.
+- SR400AC, Luxul, R6250 and Meraki MR26/MR32: port 5 is the CPU port.
+  R6250 had no nvram node, so add one. gmac0 got et0macaddr through the
+  SPROM fallback, which gmac2 (et2macaddr) would not.
+
+The Meraki port 5 fixed-link only repeated the bcm-ns.dtsi default, and
+bcm-ns.dtsi already describes the port 8 fixed-link and links port 8 to
+gmac2, so drop it.
+
+Boards that use several CPU ports, and boards whose MAC address is only
+known from the SPROM fallback (Buffalo WZR-600DHP2/WZR-1166DHP/
+WZR-1166DHP2, BCM953012ER), are left unchanged.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../dts/broadcom/bcm4708-luxul-xap-1510.dts   |  6 +++---
+ .../dts/broadcom/bcm4708-luxul-xwc-1000.dts   |  6 +++---
+ .../dts/broadcom/bcm4708-netgear-r6250.dts    | 18 ++++++++++++++++--
+ .../dts/broadcom/bcm4708-smartrg-sr400ac.dts  |  8 ++------
+ .../dts/broadcom/bcm47081-luxul-xap-1410.dts  |  6 +++---
+ .../dts/broadcom/bcm47081-luxul-xwr-1200.dts  |  6 +++---
+ .../dts/broadcom/bcm4709-asus-rt-ac87u.dts    |  6 +-----
+ .../dts/broadcom/bcm47094-luxul-abr-4500.dts  |  6 +++---
+ .../dts/broadcom/bcm47094-luxul-xap-1610.dts  |  6 +++---
+ .../dts/broadcom/bcm47094-luxul-xbr-4500.dts  |  6 +++---
+ .../dts/broadcom/bcm47094-luxul-xwc-2000.dts  |  6 +++---
+ .../dts/broadcom/bcm47094-luxul-xwr-3100.dts  |  6 +++---
+ .../broadcom/bcm47094-luxul-xwr-3150-v1.dts   |  6 +++---
+ .../dts/broadcom/bcm53015-meraki-mr26.dts     | 19 +++++++------------
+ .../dts/broadcom/bcm53016-meraki-mr32.dts     | 15 +++++----------
+ 15 files changed, 61 insertions(+), 65 deletions(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
+@@ -61,7 +61,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -83,7 +83,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -91,7 +91,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
+@@ -68,7 +68,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -86,7 +86,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -94,7 +94,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
+@@ -26,6 +26,15 @@
+ 		      <0x88000000 0x08000000>;
+ 	};
+ 
++	nvram@1c080000 {
++		compatible = "brcm,nvram";
++		reg = <0x1c080000 0x180000>;
++
++		et0macaddr: et0macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -83,6 +92,11 @@
+ 	};
+ };
+ 
++&gmac2 {
++	nvmem-cells = <&et0macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};
++
+ &usb3 {
+ 	vcc-gpio = <&chipcommon 0 GPIO_ACTIVE_HIGH>;
+ };
+@@ -120,7 +134,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -128,7 +142,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-smartrg-sr400ac.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-smartrg-sr400ac.dts
+@@ -128,7 +128,7 @@
+ 	status = "okay";
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -161,14 +161,10 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
+-		};
+-
+-		port@7 {
+ 			status = "disabled";
+ 		};
+ 
+-		port@8 {
++		port@7 {
+ 			status = "disabled";
+ 		};
+ 	};
+--- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
+@@ -61,7 +61,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -79,7 +79,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -87,7 +87,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
+@@ -110,7 +110,7 @@
+ 	vcc-gpio = <&chipcommon 9 GPIO_ACTIVE_HIGH>;
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -146,7 +146,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -154,7 +154,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac87u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac87u.dts
+@@ -71,7 +71,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et1macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -108,10 +108,6 @@
+ 		};
+ 
+ 		port@7 {
+-			label = "cpu";
+-		};
+-
+-		port@8 {
+ 			status = "disabled";
+ 		};
+ 	};
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
+@@ -65,7 +65,7 @@
+ 	vcc-gpio = <&chipcommon 18 GPIO_ACTIVE_HIGH>;
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -105,7 +105,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -113,7 +113,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
+@@ -59,7 +59,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -98,7 +98,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -106,7 +106,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
+@@ -65,7 +65,7 @@
+ 	vcc-gpio = <&chipcommon 18 GPIO_ACTIVE_HIGH>;
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -105,7 +105,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -113,7 +113,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
+@@ -55,7 +55,7 @@
+ 	status = "okay";
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -73,7 +73,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -81,7 +81,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
+@@ -105,7 +105,7 @@
+ 	vcc-gpio = <&chipcommon 18 GPIO_ACTIVE_HIGH>;
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -145,7 +145,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -153,7 +153,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
+@@ -76,7 +76,7 @@
+ 	};
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+@@ -136,7 +136,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -144,7 +144,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
+@@ -58,17 +58,17 @@
+ };
+ 
+ &gmac0 {
+-	status = "okay";
+-
+-	nvmem-cells = <&macaddr_board_config_66 0>;
+-	nvmem-cell-names = "mac-address";
++	status = "disabled";
+ };
+ 
+ &gmac1 {
+ 	status = "disabled";
+ };
+ &gmac2 {
+-	status = "disabled";
++	status = "okay";
++
++	nvmem-cells = <&macaddr_board_config_66 0>;
++	nvmem-cell-names = "mac-address";
+ };
+ &gmac3 {
+ 	status = "disabled";
+@@ -166,12 +166,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
+-
+-			fixed-link {
+-				speed = <1000>;
+-				full-duplex;
+-			};
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -179,7 +174,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
+@@ -104,15 +104,15 @@
+ };
+ 
+ &gmac0 {
+-	nvmem-cell-names = "mac-address";
+-	nvmem-cells = <&mac_address>;
++	status = "disabled";
+ };
+ 
+ &gmac1 {
+ 	status = "disabled";
+ };
+ &gmac2 {
+-	status = "disabled";
++	nvmem-cell-names = "mac-address";
++	nvmem-cells = <&mac_address>;
+ };
+ &gmac3 {
+ 	status = "disabled";
+@@ -178,12 +178,7 @@
+ 		};
+ 
+ 		port@5 {
+-			label = "cpu";
+-
+-			fixed-link {
+-				speed = <1000>;
+-				full-duplex;
+-			};
++			status = "disabled";
+ 		};
+ 
+ 		port@7 {
+@@ -191,7 +186,7 @@
+ 		};
+ 
+ 		port@8 {
+-			status = "disabled";
++			label = "cpu";
+ 		};
+ 	};
+ };

@@ -1,19 +1,23 @@
-From e66c19e892bedccfb460137f709b00227a94a62d Mon Sep 17 00:00:00 2001
+From 930cf618a52786d7ef09be787b2afe3d066ee8eb Mon Sep 17 00:00:00 2001
 From: Rosen Penev <rosenp@gmail.com>
-Date: Sun, 1 Mar 2026 21:51:23 -0800
-Subject: [PATCH] ARM: dts: BCM5301X: EA9200: add wifi definitions
+Date: Mon, 27 Jul 2026 15:54:46 -0700
+Subject: [PATCH] ARM: dts: BCM5301X: EA9200: add Wi-Fi definitions
 
 brcm,ccode-map and ieee80211-freq-limit are needed to be specified on
 some of them for proper operation.
 
+Also add an nvmem definition for the MAC addresses.
+
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260727225446.267097-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
  .../dts/broadcom/bcm4709-linksys-ea9200.dts   | 57 +++++++++++++++++++
  1 file changed, 57 insertions(+)
 
 --- a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
-@@ -93,6 +93,57 @@
+@@ -93,6 +93,63 @@
  	};
  };
  
@@ -39,6 +43,8 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +				reg = <0x0000 0 0 0 0>;
 +				ieee80211-freq-limit = <5170000 5250000>;
 +				brcm,ccode-map = "JP-JP-78", "US-Q2-86";
++				nvmem-cells = <&et2macaddr 2>;
++				nvmem-cell-names = "mac-address";
 +			};
 +		};
 +
@@ -54,6 +60,8 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +				compatible = "brcm,bcm4366-fmac", "brcm,bcm4329-fmac";
 +				reg = <0x0000 0 0 0 0>;
 +				brcm,ccode-map = "JP-JP-78", "US-Q2-86";
++				nvmem-cells = <&et2macaddr 3>;
++				nvmem-cell-names = "mac-address";
 +			};
 +		};
 +	};
@@ -65,6 +73,8 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
 +		reg = <0x0000 0 0 0 0>;
 +		ieee80211-freq-limit = <5735000 5835000>;
 +		brcm,ccode-map = "JP-JP-78", "US-Q2-86";
++		nvmem-cells = <&et2macaddr 4>;
++		nvmem-cell-names = "mac-address";
 +	};
 +};
 +

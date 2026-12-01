@@ -1,4 +1,4 @@
-From 8fc1b8ec68b98609b9665bde17f8ee99130179d4 Mon Sep 17 00:00:00 2001
+From 4ad87ebcbfd4e84752cbceb36cb71a5ea610b97e Mon Sep 17 00:00:00 2001
 From: Rosen Penev <rosenp@gmail.com>
 Date: Sat, 25 Jul 2026 14:58:09 -0700
 Subject: [PATCH] ARM: dts: BCM5301X: EA6300: fix USB3
@@ -15,9 +15,9 @@ Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 
 --- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
-@@ -91,3 +91,7 @@
- 		};
- 	};
+@@ -46,3 +46,7 @@
+ &usb3_phy {
+ 	status = "okay";
  };
 +
 +&usb3 {

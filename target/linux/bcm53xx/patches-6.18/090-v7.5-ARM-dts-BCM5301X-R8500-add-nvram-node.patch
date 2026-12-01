@@ -1,0 +1,46 @@
+From 84d3455300f4901f568e09f4913798086fee3439 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:53 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: R8500: add nvram node
+
+Add it and assign its et2macaddr cell to gmac2, so the MAC address
+doesn't have to be set from userspace.
+
+The nvram partition follows the 512 KiB boot partition and is 1.5 MiB,
+as on the other Netgear Northstar boards.
+
+gmac2 connects to switch port 8, the switch's IMP port, which the next
+patch makes the only CPU port.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../boot/dts/broadcom/bcm47094-netgear-r8500.dts   | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-netgear-r8500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-netgear-r8500.dts
+@@ -22,6 +22,15 @@
+ 		      <0x88000000 0x18000000>;
+ 	};
+ 
++	nvram@1c080000 {
++		compatible = "brcm,nvram";
++		reg = <0x1c080000 0x180000>;
++
++		et2macaddr: et2macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
++
+ 	leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -94,3 +103,8 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&gmac2 {
++	nvmem-cells = <&et2macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};

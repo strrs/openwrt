@@ -1,0 +1,30 @@
+From 0865a76d8bf02377a2c5171d1425eee0369907c4 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:26:00 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: DIR-885L: use gmac2
+
+Commit 473baeab9294 ("ARM: dts: BCM5301X: Explicitly disable unused
+switch CPU ports") left port 8 as the only CPU port, and port 8 connects
+to gmac2. The MAC address from nvram is still assigned to gmac0, which no
+enabled CPU port uses. It is also the et2macaddr cell, which belongs to
+gmac2 by name.
+
+Assign it to gmac2 instead.
+
+Fixes: 473baeab9294 ("ARM: dts: BCM5301X: Explicitly disable unused switch CPU ports")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
+@@ -121,7 +121,7 @@
+ 	vcc-gpio = <&chipcommon 18 GPIO_ACTIVE_HIGH>;
+ };
+ 
+-&gmac0 {
++&gmac2 {
+ 	nvmem-cells = <&et2macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };

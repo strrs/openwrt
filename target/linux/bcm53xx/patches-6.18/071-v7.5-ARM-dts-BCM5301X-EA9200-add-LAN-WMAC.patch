@@ -1,0 +1,29 @@
+From 7250ea61b17c2fa3c4284933b006fa63693a47be Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 5 Aug 2026 12:06:40 -0700
+Subject: [PATCH] ARM: dts: BCM5301X: EA9200: add LAN WMAC
+
+Make it clear what the MAC is relative to the others, which already have
+nvmem definitions.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260805190640.7957-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
+@@ -162,6 +162,11 @@
+ 	vcc-gpios = <&chipcommon 14 GPIO_ACTIVE_HIGH>;
+ };
+ 
++&gmac2 {
++	nvmem-cells = <&et2macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};
++
+ &srab {
+ 	status = "okay";
+ 

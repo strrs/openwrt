@@ -1,0 +1,29 @@
+From 7657cf51e90bba689d3ad11876cd89b4502c2c29 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 29 Jul 2026 15:54:02 -0700
+Subject: [PATCH] ARM: dts: BCM5301X: panamera: add phy-mode to switch
+
+phy-mode is needed for CPU ports based on the documentation.
+
+Fixes dtbs_checks warning:
+
+switch@0 (brcm,bcm53125): ports:port@8: 'phy-mode' is a required property
+from schema $id: http://devicetree.org/schemas/net/dsa/brcm,b53.yaml
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260729225402.775442-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts | 1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
+@@ -184,6 +184,7 @@
+ 					sw1_p8: port@8 {
+ 						reg = <8>;
+ 						ethernet = <&sw0_p0>;
++						phy-mode = "rgmii";
+ 						label = "cpu";
+ 
+ 						fixed-link {

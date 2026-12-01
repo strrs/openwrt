@@ -1,0 +1,754 @@
+From ebb973f676d9b04973cb7d3d8690c1a4f1f15334 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:26:02 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: enable GMACs in boards that use them
+
+bcm-ns.dtsi enables all four GMACs, so every board probes and registers
+network interfaces for GMACs that are not connected to anything.
+
+Disable them by default and enable them per board:
+
+- Boards with a switch node enable the GMACs connected to the switch's
+  enabled CPU ports (port 5: gmac0, port 7: gmac1, port 8: gmac2).
+- Boards without a switch node keep gmac0, gmac1 and gmac2. Without the
+  switch node, b53 does not configure the switch and it stays as the
+  bootloader left it, so which GMAC carries the traffic is unknown.
+
+gmac3 has no fixed-link and no board describes what it connects to, so
+it stays disabled everywhere.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ arch/arm/boot/dts/broadcom/bcm-ns.dtsi               |  8 ++++++++
+ arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts |  2 ++
+ arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac68u.dts |  2 ++
+ .../dts/broadcom/bcm4708-buffalo-wxr-1750dhp.dts     | 12 ++++++++++++
+ .../broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi |  4 ++++
+ .../dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts     |  4 ++++
+ .../boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts  |  2 ++
+ .../boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts  |  2 ++
+ .../arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts |  2 ++
+ .../arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts |  2 ++
+ arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts |  2 ++
+ .../boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts   |  2 ++
+ .../boot/dts/broadcom/bcm4708-smartrg-sr400ac.dts    |  2 ++
+ arch/arm/boot/dts/broadcom/bcm47081-asus-rt-n18u.dts |  2 ++
+ .../dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts    |  4 ++++
+ .../dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts     |  4 ++++
+ .../boot/dts/broadcom/bcm47081-luxul-xap-1410.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts    |  2 ++
+ .../dts/broadcom/bcm47081-tplink-archer-c5-v2.dts    |  4 ++++
+ .../arm/boot/dts/broadcom/bcm4709-asus-rt-ac3200.dts |  6 ++++++
+ arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac87u.dts |  2 ++
+ .../dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts     |  4 ++++
+ .../arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts |  2 ++
+ arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts |  2 ++
+ arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts |  4 ++++
+ .../dts/broadcom/bcm4709-tplink-archer-c9-v1.dts     |  4 ++++
+ .../boot/dts/broadcom/bcm47094-asus-rt-ac3100.dts    |  6 ++++++
+ .../boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts    |  6 ++++++
+ .../arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts |  8 ++++----
+ .../boot/dts/broadcom/bcm47094-dlink-dir-885l.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-dlink-dir-890l.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-linksys-panamera.dts  |  4 ++++
+ .../boot/dts/broadcom/bcm47094-luxul-abr-4500.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-luxul-xap-1610.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts    |  2 ++
+ .../boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts |  2 ++
+ .../arm/boot/dts/broadcom/bcm47094-netgear-r8500.dts |  2 ++
+ arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts   |  2 ++
+ arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts  | 10 ----------
+ .../boot/dts/broadcom/bcm53016-dlink-dwl-8610ap.dts  |  8 ++++++++
+ arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts  | 12 ++----------
+ arch/arm/boot/dts/broadcom/bcm94708.dts              | 12 ++++++++++++
+ arch/arm/boot/dts/broadcom/bcm94709.dts              | 12 ++++++++++++
+ arch/arm/boot/dts/broadcom/bcm953012er.dts           |  4 ++++
+ arch/arm/boot/dts/broadcom/bcm953012hr.dts           | 12 ++++++++++++
+ arch/arm/boot/dts/broadcom/bcm953012k.dts            | 12 ++++++++++++
+ 48 files changed, 190 insertions(+), 24 deletions(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm-ns.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm-ns.dtsi
+@@ -335,6 +335,8 @@
+ 			reg = <0x24000 0x800>;
+ 			phy-mode = "internal";
+ 
++			status = "disabled";
++
+ 			fixed-link {
+ 				speed = <1000>;
+ 				full-duplex;
+@@ -345,6 +347,8 @@
+ 			reg = <0x25000 0x800>;
+ 			phy-mode = "internal";
+ 
++			status = "disabled";
++
+ 			fixed-link {
+ 				speed = <1000>;
+ 				full-duplex;
+@@ -355,6 +359,8 @@
+ 			reg = <0x26000 0x800>;
+ 			phy-mode = "internal";
+ 
++			status = "disabled";
++
+ 			fixed-link {
+ 				speed = <1000>;
+ 				full-duplex;
+@@ -363,6 +369,8 @@
+ 
+ 		gmac3: ethernet@27000 {
+ 			reg = <0x27000 0x800>;
++
++			status = "disabled";
+ 		};
+ 	};
+ 
+--- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+@@ -103,6 +103,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac68u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac68u.dts
+@@ -94,6 +94,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wxr-1750dhp.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wxr-1750dhp.dts
+@@ -136,3 +136,15 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1166dhp-common.dtsi
+@@ -191,3 +191,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-buffalo-wzr-1750dhp.dts
+@@ -187,3 +187,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
+@@ -56,6 +56,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
+@@ -58,6 +58,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xap-1510.dts
+@@ -62,6 +62,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-luxul-xwc-1000.dts
+@@ -69,6 +69,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
+@@ -93,6 +93,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
+@@ -101,6 +101,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4708-smartrg-sr400ac.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-smartrg-sr400ac.dts
+@@ -129,6 +129,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47081-asus-rt-n18u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-asus-rt-n18u.dts
+@@ -88,6 +88,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-600dhp2.dts
+@@ -155,3 +155,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+@@ -145,3 +145,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xap-1410.dts
+@@ -62,6 +62,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
+@@ -111,6 +111,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47081-tplink-archer-c5-v2.dts
+@@ -149,3 +149,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac3200.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac3200.dts
+@@ -76,16 +76,22 @@
+ };
+ 
+ &gmac0 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac1 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 1>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 2>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac87u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-asus-rt-ac87u.dts
+@@ -72,6 +72,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-buffalo-wxr-1900dhp.dts
+@@ -168,3 +168,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-linksys-ea9200.dts
+@@ -163,6 +163,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et2macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
+@@ -115,6 +115,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r8000.dts
+@@ -248,3 +248,7 @@
+ 		};
+ 	};
+ };
++
++&gmac2 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
+@@ -158,3 +158,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac3100.dts
+@@ -19,16 +19,22 @@
+ };
+ 
+ &gmac0 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac1 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 1>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 2>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac5300.dts
+@@ -82,16 +82,22 @@
+ };
+ 
+ &gmac0 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac1 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 1>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 2>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-asus-rt-ac88u.dts
+@@ -93,16 +93,16 @@
+ 	};
+ };
+ 
+-&gmac0 {
+-	status = "disabled";
+-};
+-
+ &gmac1 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr 1>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-885l.dts
+@@ -122,6 +122,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et2macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-dlink-dir-890l.dts
+@@ -120,6 +120,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	/*
+ 	 * The NVRAM curiously does not contain a MAC address
+ 	 * for et2 so since that is the only ethernet interface
+--- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
+@@ -307,3 +307,7 @@
+ 		};
+ 	};
+ };
++
++&gmac2 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-abr-4500.dts
+@@ -66,6 +66,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xap-1610.dts
+@@ -60,6 +60,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xbr-4500.dts
+@@ -66,6 +66,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwc-2000.dts
+@@ -56,6 +56,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3100.dts
+@@ -106,6 +106,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-luxul-xwr-3150-v1.dts
+@@ -77,6 +77,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-netgear-r8500.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-netgear-r8500.dts
+@@ -105,6 +105,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et2macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
+@@ -48,6 +48,8 @@
+ };
+ 
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+--- a/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53015-meraki-mr26.dts
+@@ -57,22 +57,12 @@
+ 	status = "disabled";
+ };
+ 
+-&gmac0 {
+-	status = "disabled";
+-};
+-
+-&gmac1 {
+-	status = "disabled";
+-};
+ &gmac2 {
+ 	status = "okay";
+ 
+ 	nvmem-cells = <&macaddr_board_config_66 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
+-&gmac3 {
+-	status = "disabled";
+-};
+ 
+ &pcie_bridge0 {
+ 	wifi@0,0 {
+--- a/arch/arm/boot/dts/broadcom/bcm53016-dlink-dwl-8610ap.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53016-dlink-dwl-8610ap.dts
+@@ -80,15 +80,23 @@
+ };
+ 
+ &gmac0 {
++	status = "okay";
++
+ 	nvmem-cells = <&et0macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
+ &gmac1 {
++	status = "okay";
++
+ 	nvmem-cells = <&et1macaddr>;
+ 	nvmem-cell-names = "mac-address";
+ };
+ 
++&gmac2 {
++	status = "okay";
++};
++
+ &spi_nor {
+ 	/* Serial SPI NOR Flash MX 25L1606E */
+ 	status = "okay";
+--- a/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
++++ b/arch/arm/boot/dts/broadcom/bcm53016-meraki-mr32.dts
+@@ -103,20 +103,12 @@
+ 	 */
+ };
+ 
+-&gmac0 {
+-	status = "disabled";
+-};
+-
+-&gmac1 {
+-	status = "disabled";
+-};
+ &gmac2 {
++	status = "okay";
++
+ 	nvmem-cell-names = "mac-address";
+ 	nvmem-cells = <&mac_address>;
+ };
+-&gmac3 {
+-	status = "disabled";
+-};
+ 
+ &pwm {
+ 	status = "okay";
+--- a/arch/arm/boot/dts/broadcom/bcm94708.dts
++++ b/arch/arm/boot/dts/broadcom/bcm94708.dts
+@@ -47,3 +47,15 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm94709.dts
++++ b/arch/arm/boot/dts/broadcom/bcm94709.dts
+@@ -47,3 +47,15 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm953012er.dts
++++ b/arch/arm/boot/dts/broadcom/bcm953012er.dts
+@@ -65,6 +65,10 @@
+ 	status = "okay";
+ };
+ 
++&gmac0 {
++	status = "okay";
++};
++
+ &srab {
+ 	status = "okay";
+ 
+--- a/arch/arm/boot/dts/broadcom/bcm953012hr.dts
++++ b/arch/arm/boot/dts/broadcom/bcm953012hr.dts
+@@ -51,6 +51,18 @@
+ 	};
+ };
+ 
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};
++
+ &nandcs {
+ 	partition@0 {
+ 		label = "nboot";
+--- a/arch/arm/boot/dts/broadcom/bcm953012k.dts
++++ b/arch/arm/boot/dts/broadcom/bcm953012k.dts
+@@ -117,3 +117,15 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};

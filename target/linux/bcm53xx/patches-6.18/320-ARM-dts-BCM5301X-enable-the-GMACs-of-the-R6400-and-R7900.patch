@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Semih Baskan <strst.gs@gmail.com>
+Date: Mon, 1 Dec 2026 03:00:00 +0000
+Subject: [PATCH] ARM: dts: BCM5301X: enable the GMACs of the R6400 and R7900
+
+bcm-ns.dtsi now leaves the GMACs disabled, and each board enables the
+ones it uses. The R6400 V1, the R6400 V2 that includes it, and the R7900
+are not in the upstream tree, so they did not get that change.
+
+Enable gmac0 on the R6400 V1, which sits behind its CPU port 5. The
+R7900 has no switch node, so it keeps gmac0, gmac1 and gmac2, as the
+boards without a switch node do upstream.
+
+Signed-off-by: Semih Baskan <strst.gs@gmail.com>
+---
+--- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6400-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6400-v1.dts
+@@ -192,3 +192,7 @@
+ 		};
+ 	};
+ };
++
++&gmac0 {
++	status = "okay";
++};
+--- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7900.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7900.dts
+@@ -50,3 +50,15 @@
+ &uart0 {
+ 	status = "okay";
+ };
++
++&gmac0 {
++	status = "okay";
++};
++
++&gmac1 {
++	status = "okay";
++};
++
++&gmac2 {
++	status = "okay";
++};

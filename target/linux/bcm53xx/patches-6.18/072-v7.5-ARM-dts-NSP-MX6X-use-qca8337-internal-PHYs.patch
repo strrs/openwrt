@@ -1,7 +1,7 @@
-From 3093427ac223fbb358e66950548f3dc8f05f7e26 Mon Sep 17 00:00:00 2001
+From 9dfccb86b1176f1bcca45d3d60b36b051c010316 Mon Sep 17 00:00:00 2001
 From: Rosen Penev <rosenp@gmail.com>
-Date: Fri, 18 Sep 2026 16:30:17 -0700
-Subject: [PATCH] ARM: dts: alamo: use qca8337 internal PHYs
+Date: Wed, 23 Sep 2026 11:39:12 -0700
+Subject: [PATCH] ARM: dts: NSP: MX6X: use qca8337 internal PHYs
 
 The QCA8337 switch has a managed internal MDIO bus for its built-in
 PHYs.  Move the PHY nodes from the external mdio@0 bus into a
@@ -10,13 +10,15 @@ phy-mode = "internal", so the ports are linked to the correct PHYs.
 
 Assisted-by: LLM
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260923183912.13389-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
  .../dts/broadcom/bcm958625-meraki-alamo.dtsi  | 100 +++++++++++-------
  1 file changed, 60 insertions(+), 40 deletions(-)
 
 --- a/arch/arm/boot/dts/broadcom/bcm958625-meraki-alamo.dtsi
 +++ b/arch/arm/boot/dts/broadcom/bcm958625-meraki-alamo.dtsi
-@@ -92,26 +92,6 @@
+@@ -85,26 +85,6 @@
  			#address-cells = <1>;
  			#size-cells = <0>;
  
@@ -43,7 +45,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  			switch@10 {
  				compatible = "qca,qca8337";
  				reg = <0x10>;
-@@ -135,60 +115,70 @@
+@@ -128,60 +108,70 @@
  					port@1 {
  						reg = <1>;
  						label = "lan8";
@@ -134,7 +136,7 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  
  			switch@10 {
  				compatible = "qca,qca8337";
-@@ -213,33 +203,63 @@
+@@ -206,33 +196,63 @@
  					port@1 {
  						reg = <1>;
  						label = "lan3";

@@ -1,0 +1,62 @@
+From 80159651dcbc6706fe55efeddb442b0ba7013a85 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:59 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: Archer C9 v1: specify switch
+
+Add labels to clarify which port is what.
+
+Use port 5 (gmac0) as the CPU port. No MAC address is described for the
+board, so gmac2 would get the SPROM fallback et2macaddr, which these
+boards do not set, while gmac0 gets et0macaddr.
+
+The port mapping is taken from OpenWrt.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../broadcom/bcm4709-tplink-archer-c9-v1.dts  | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-tplink-archer-c9-v1.dts
+@@ -120,3 +120,41 @@
+ &usb3_phy {
+ 	status = "okay";
+ };
++
++&srab {
++	status = "okay";
++
++	ports {
++		port@0 {
++			label = "wan";
++		};
++
++		port@1 {
++			label = "lan1";
++		};
++
++		port@2 {
++			label = "lan2";
++		};
++
++		port@3 {
++			label = "lan3";
++		};
++
++		port@4 {
++			label = "lan4";
++		};
++
++		port@5 {
++			label = "cpu";
++		};
++
++		port@7 {
++			status = "disabled";
++		};
++
++		port@8 {
++			status = "disabled";
++		};
++	};
++};

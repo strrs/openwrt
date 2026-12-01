@@ -1,0 +1,60 @@
+From 51e5a93fb5362440675e70632cf0a9dff434c9de Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:44 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: R7000: specify switch
+
+Add labels to clarify which port is what.
+
+Also set WAN MAC from nvram, which is offset by 1. Set in dts to avoid
+having to handle this in userspace.
+
+The port mapping is taken from OpenWrt.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ .../dts/broadcom/bcm4709-netgear-r7000.dts    | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4709-netgear-r7000.dts
+@@ -118,3 +118,40 @@
+ 	nvmem-cells = <&et0macaddr 0>;
+ 	nvmem-cell-names = "mac-address";
+ };
++
++&srab {
++	status = "okay";
++
++	ports {
++		port@0 {
++			label = "wan";
++
++			nvmem-cells = <&et0macaddr 1>;
++			nvmem-cell-names = "mac-address";
++		};
++
++		port@1 {
++			label = "lan1";
++		};
++
++		port@2 {
++			label = "lan2";
++		};
++
++		port@3 {
++			label = "lan3";
++		};
++
++		port@4 {
++			label = "lan4";
++		};
++
++		port@5 {
++			status = "disabled";
++		};
++
++		port@7 {
++			status = "disabled";
++		};
++	};
++};

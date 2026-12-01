@@ -1,0 +1,38 @@
+From 49d391c63c914d552c30a1b52b79097a976e151d Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:45 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: EA6300: set gmac2 MAC address from nvram
+
+Describe the et0macaddr nvram cell and assign it to gmac2, so the MAC
+address doesn't have to be set from userspace.
+
+gmac2 connects to switch port 8, the switch's IMP port, which the next
+patch makes the only CPU port.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
++++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6300-v1.dts
+@@ -24,6 +24,10 @@
+ 	nvram@1c080000 {
+ 		compatible = "brcm,nvram";
+ 		reg = <0x1c080000 0x180000>;
++
++		et0macaddr: et0macaddr {
++			#nvmem-cell-cells = <1>;
++		};
+ 	};
+ 
+ 	gpio-keys {
+@@ -50,3 +54,8 @@
+ &usb3 {
+ 	vcc-gpio = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
+ };
++
++&gmac2 {
++	nvmem-cells = <&et0macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};

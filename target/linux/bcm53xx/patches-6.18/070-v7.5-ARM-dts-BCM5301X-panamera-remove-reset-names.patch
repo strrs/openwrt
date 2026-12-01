@@ -1,0 +1,28 @@
+From cf8e23f0a28b5a3ad53838135e1cad41e45189d1 Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 5 Aug 2026 12:08:46 -0700
+Subject: [PATCH] ARM: dts: BCM5301X: panamera: remove reset-names
+
+reset-gpios does not use a name for GPIO acquisition. Fixes dtbs_check
+warning:
+
+switch@0 (brcm,bcm53125): 'resets' is a dependency of 'reset-names'
+from schema $id: http://devicetree.org/schemas/reset/reset.yaml
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260805190846.8312-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts | 1 -
+ 1 file changed, 1 deletion(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
+@@ -146,7 +146,6 @@
+ 				#address-cells = <1>;
+ 				#size-cells = <0>;
+ 				reset-gpios = <&chipcommon 10 GPIO_ACTIVE_LOW>;
+-				reset-names = "robo_reset";
+ 				reg = <0>;
+ 				dsa,member = <1 0>;
+ 				pinctrl-names = "default";

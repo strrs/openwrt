@@ -25,7 +25,7 @@ Signed-off-by: Semih Baskan <strst.gs@gmail.com>
 
 --- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
-@@ -87,6 +87,23 @@
+@@ -96,6 +96,23 @@
  			gpios = <&chipcommon 15 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -51,7 +51,7 @@ Signed-off-by: Semih Baskan <strst.gs@gmail.com>
  &usb3_phy {
 --- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac68u.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac68u.dts
-@@ -78,6 +78,23 @@
+@@ -87,6 +87,23 @@
  			gpios = <&chipcommon 15 GPIO_ACTIVE_LOW>;
  		};
  	};
@@ -117,8 +117,8 @@ Signed-off-by: Semih Baskan <strst.gs@gmail.com>
 +	};
  };
  
- &gmac0 {
-@@ -76,6 +85,14 @@
+ &gmac2 {
+@@ -78,6 +87,14 @@
  	nvmem-cell-names = "mac-address";
  };
  

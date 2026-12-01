@@ -1,0 +1,29 @@
+From 404bcec0e1660f1d10943731abfed8b05282ef5a Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Wed, 5 Aug 2026 17:37:03 -0700
+Subject: [PATCH] ARM: dts: BCM53573: Rename mpcore node to mpcore-bus
+
+The 'mpcore' node name does not match the simple-bus node name pattern
+'^([a-z][a-z0-9\-]+-bus|bus|localbus|soc|axi|ahb|apb)(@.+)?$'.
+Rename to 'mpcore-bus' to match the pattern, consistent with the
+naming used in bcm-nsp.dtsi and bcm-ns.dtsi.
+
+Assisted-by: OpenCode:Big-Pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260806003703.5141-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/dts/broadcom/bcm53573.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/arch/arm/boot/dts/broadcom/bcm53573.dtsi
++++ b/arch/arm/boot/dts/broadcom/bcm53573.dtsi
+@@ -32,7 +32,7 @@
+ 		};
+ 	};
+ 
+-	mpcore@18310000 {
++	mpcore-bus@18310000 {
+ 		compatible = "simple-bus";
+ 		ranges = <0x00000000 0x18310000 0x00008000>;
+ 		#address-cells = <1>;

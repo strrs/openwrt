@@ -1,0 +1,45 @@
+From 25a9855583186cb1d083a1f5d26ebea87157c2ff Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 20 Nov 2026 16:25:47 -0800
+Subject: [PATCH] ARM: dts: BCM5301X: phicomm-k3: add nvram node
+
+Add it and set the MAC address for gmac2, to avoid having to handle it in
+userspace.
+
+The nvram size was taken from a boot log posted online.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+--- a/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
++++ b/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
+@@ -28,6 +28,15 @@
+ 			gpios = <&chipcommon 17 GPIO_ACTIVE_LOW>;
+ 		};
+ 	};
++
++	nvram@1c080000 {
++		compatible = "brcm,nvram";
++		reg = <0x1c080000 0x100000>;
++
++		et0macaddr: et0macaddr {
++			#nvmem-cell-cells = <1>;
++		};
++	};
+ };
+ 
+ &uart1 {
+@@ -38,6 +47,11 @@
+ 	status = "okay";
+ };
+ 
++&gmac2 {
++	nvmem-cells = <&et0macaddr 0>;
++	nvmem-cell-names = "mac-address";
++};
++
+ &nandcs {
+ 	partitions {
+ 		compatible = "fixed-partitions";

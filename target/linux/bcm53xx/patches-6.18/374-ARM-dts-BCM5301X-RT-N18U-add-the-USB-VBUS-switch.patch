@@ -24,7 +24,7 @@ Signed-off-by: Semih Baskan <strst.gs@gmail.com>
 
 --- a/arch/arm/boot/dts/broadcom/bcm47081-asus-rt-n18u.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47081-asus-rt-n18u.dts
-@@ -72,6 +72,23 @@
+@@ -81,6 +81,23 @@
  			gpios = <&chipcommon 11 GPIO_ACTIVE_LOW>;
  		};
  	};

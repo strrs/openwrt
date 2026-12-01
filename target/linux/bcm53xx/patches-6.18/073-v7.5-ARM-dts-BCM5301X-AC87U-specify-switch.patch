@@ -1,12 +1,16 @@
-From cdcbe55d86588aa8c296847a445c1b1a59f4a617 Mon Sep 17 00:00:00 2001
+From ebfe168d2e784436a5717599aaa4340668f9e06c Mon Sep 17 00:00:00 2001
 From: Rosen Penev <rosenp@gmail.com>
-Date: Tue, 17 Feb 2026 20:58:58 -0800
+Date: Mon, 7 Sep 2026 12:59:24 -0700
 Subject: [PATCH] ARM: dts: BCM5301X: AC87U: specify switch
 
-bcm-ns.dtsi specifies a default layout that is not correct for the
-RT-AC87U. Also allows setting the WAN MAC address properly.
+Add labels to clarify which port is what.
+
+Also set WAN MAC from nvram, which is offset by 1. Set in dts to avoid
+having to handle this in userspace.
 
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://lore.kernel.org/r/20260907195924.29510-1-rosenp@gmail.com
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
  .../dts/broadcom/bcm4709-asus-rt-ac87u.dts    | 40 +++++++++++++++++++
  1 file changed, 40 insertions(+)
