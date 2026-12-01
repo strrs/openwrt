@@ -15,9 +15,9 @@ Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 
 --- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
-@@ -81,3 +81,7 @@
- 		};
- 	};
+@@ -43,3 +43,7 @@
+ &usb3_phy {
+ 	status = "okay";
  };
 +
 +&usb3 {

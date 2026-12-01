@@ -142,9 +142,9 @@ Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
 +};
 --- a/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6500-v2.dts
-@@ -43,3 +43,41 @@
- &usb3_phy {
- 	status = "okay";
+@@ -47,3 +47,41 @@
+ &usb3 {
+ 	vcc-gpio = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
  };
 +
 +&srab {
@@ -186,9 +186,9 @@ Signed-off-by: Rafał Miłecki <rafal@milecki.pl>
 +};
 --- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
-@@ -86,3 +86,41 @@
- &usb3_phy {
- 	status = "okay";
+@@ -90,3 +90,41 @@
+ &usb3 {
+ 	vcc-gpio = <&chipcommon 0 GPIO_ACTIVE_HIGH>;
  };
 +
 +&srab {

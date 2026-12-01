@@ -186,13 +186,15 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &usb3_phy {
-@@ -83,5 +92,5 @@
+@@ -45,7 +54,7 @@
  };
  
  &usb3 {
 -	vcc-gpio = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
 +	vbus-supply = <&usb_power>;
  };
+ 
+ &srab {
 --- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6250.dts
 @@ -81,10 +81,19 @@
@@ -234,13 +236,15 @@ Signed-off-by: Rosen Penev <rosenp@gmail.com>
  };
  
  &spi_nor {
-@@ -126,5 +135,5 @@
+@@ -88,7 +97,7 @@
  };
  
  &usb3 {
 -	vcc-gpio = <&chipcommon 0 GPIO_ACTIVE_HIGH>;
 +	vbus-supply = <&usb_power>;
  };
+ 
+ &srab {
 --- a/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm47081-luxul-xwr-1200.dts
 @@ -104,10 +104,19 @@

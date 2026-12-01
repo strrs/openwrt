@@ -15,9 +15,9 @@ Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 
 --- a/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
 +++ b/arch/arm/boot/dts/broadcom/bcm4708-netgear-r6300-v2.dts
-@@ -124,3 +124,7 @@
- 		};
- 	};
+@@ -86,3 +86,7 @@
+ &usb3_phy {
+ 	status = "okay";
  };
 +
 +&usb3 {
